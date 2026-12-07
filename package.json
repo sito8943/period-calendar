@@ -38,7 +38,7 @@
     "react-error-boundary": "6.1.1",
     "react-hook-form": "7.72.0",
     "react-i18next": "17.0.0",
-    "react-router-dom": "7.18.2",
+    "react-router-dom": "7.18.7",
     "react-tooltip": "5.30.0",
     "tailwindcss": "4.2.2"
   },
@@ -61,5 +61,15 @@
     "vite-plugin-pwa": "1.3.0",
     "vitest": "4.1.12",
     "workbox-window": "^7.4.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@<7.1.0": "^7.1.2",
+      "minimatch@>=7.0.0 <11.0.1": "^11.0.10",
+      "brace-expansion@<1.1.21": "^1.1.22",
+      "brace-expansion@>=2.0.0 <2.1.7": "^2.1.8",
+      "source-map-js@<1.2.2": "^1.2.2",
+      "js-yaml@>=4.0.0 <4.3.2": "^4.3.3"
+    }
   }
 }
