@@ -1,5 +1,5 @@
 // @sito/dashboard-app
-import { useTranslation } from "@sito/dashboard-app";
+import { useTranslation } from "@sito/dashboard";
 
 import { classNames } from "lib";
 

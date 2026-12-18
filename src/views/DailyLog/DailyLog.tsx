@@ -6,16 +6,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import {
-  Button,
-  CheckInput,
-  ParagraphInput,
-  SelectInput,
-  State,
-  TextInput,
-  useNotification,
-} from "@sito/dashboard-app";
-import type { Option } from "@sito/dashboard-app";
+import { Button, ParagraphInput, useNotification } from "@sito/dashboard-app";
+import { CheckInput, SelectInput, State, TextInput } from "@sito/dashboard";
+import type { Option } from "@sito/dashboard";
 
 // hooks
 import {

@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 
 // @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard";
 
 // lib
 import { toBaseAppLanguage, type PeriodTheme, type ProfileLanguage } from "lib";

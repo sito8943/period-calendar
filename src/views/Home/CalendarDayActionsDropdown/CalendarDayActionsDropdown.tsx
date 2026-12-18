@@ -8,7 +8,8 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import type { BaseDto, ActionPropsType } from "@sito/dashboard-app";
+import type { ActionPropsType } from "@sito/dashboard-app";
+import type { BaseDto } from "@sito/dashboard";
 import { Actions } from "@sito/dashboard-app";
 
 import { classNames } from "lib";

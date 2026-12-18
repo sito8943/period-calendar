@@ -2,7 +2,8 @@ import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Button, State, TextInput, useNotification } from "@sito/dashboard-app";
+import { Button, useNotification } from "@sito/dashboard-app";
+import { State, TextInput } from "@sito/dashboard";
 
 // hooks
 import { useAddPeriod } from "hooks";

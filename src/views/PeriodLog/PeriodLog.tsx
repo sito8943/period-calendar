@@ -9,10 +9,9 @@ import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import {
   Button,
   ConfirmationDialog,
-  State,
-  TextInput,
   useNotification,
 } from "@sito/dashboard-app";
+import { State, TextInput } from "@sito/dashboard";
 
 // hooks
 import {

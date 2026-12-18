@@ -2,8 +2,9 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
-import { SelectInput, THEME_MODES, isThemeMode } from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard";
+import { THEME_MODES, isThemeMode } from "@sito/dashboard-app";
+import { SelectInput } from "@sito/dashboard";
 
 // providers
 import { useTheme } from "providers";
