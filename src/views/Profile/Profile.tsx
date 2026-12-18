@@ -4,13 +4,8 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 // @sito/dashboard-app
-import {
-  Button,
-  SelectInput,
-  State,
-  TextInput,
-  useNotification,
-} from "@sito/dashboard-app";
+import { Button, useNotification } from "@sito/dashboard-app";
+import { SelectInput, State, TextInput } from "@sito/dashboard";
 
 // hooks
 import {

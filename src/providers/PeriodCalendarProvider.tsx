@@ -9,8 +9,8 @@ import {
   ManagerProvider,
   NotificationProvider,
   ThemeProvider,
-  TranslationProvider,
 } from "@sito/dashboard-app";
+import { TranslationProvider } from "@sito/dashboard";
 import type { BaseLinkPropsType } from "@sito/dashboard-app";
 
 import type { BasicProviderPropTypes } from "./types";

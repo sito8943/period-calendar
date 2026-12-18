@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
-import { SelectInput } from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard";
+import { SelectInput } from "@sito/dashboard";
 
 // providers
 import { useConsent } from "providers";

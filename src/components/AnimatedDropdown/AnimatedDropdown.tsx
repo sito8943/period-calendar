@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // @sito/dashboard-app
-import { Dropdown } from "@sito/dashboard-app";
+import { Dropdown } from "@sito/dashboard";
 
 // constants
 import { ANIMATED_DROPDOWN_CLASSNAMES } from "./constants";

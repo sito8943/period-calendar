@@ -19,5 +19,47 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@sito/dashboard-app",
+              importNames: [
+                "classNames",
+                "Loading",
+                "TableSelectionBar",
+                "TextInput",
+                "SortOrder",
+                "Table",
+                "useTableOptions",
+                "TablePropsType",
+                "BaseDto",
+                "TranslationProvider",
+                "TableOptionsProvider",
+                "ColumnType",
+                "FilterTypes",
+                "Chip",
+                "Option",
+                "SelectInput",
+                "AutocompleteInput",
+                "State",
+                "useTranslation",
+                "CheckInput",
+                "FiltersValue",
+                "Badge",
+                "ArrayChip",
+                "RangeChip",
+                "FileInput",
+                "Dropdown",
+              ],
+              message:
+                'Import @sito/dashboard symbols from "@sito/dashboard" directly (dashboard-app 1.0.0 drops the re-export).',
+            },
+          ],
+        },
+      ],
+    },
   },
 ]);
