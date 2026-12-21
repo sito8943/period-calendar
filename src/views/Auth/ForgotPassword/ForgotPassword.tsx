@@ -16,7 +16,7 @@ import type { RecoveryFormType } from "@sito/dashboard-app";
 import { AppRoutes } from "lib";
 
 // providers
-import { useManager } from "providers";
+import { useManager, useTrackFeature } from "providers";
 
 // utils
 import { mapForgotPasswordErrorKey } from "./utils";
@@ -28,6 +28,7 @@ export function ForgotPassword() {
   const accountToken = auth?.account?.token;
   const { showErrorNotification, showSuccessNotification } = useNotification();
   const manager = useManager();
+  const track = useTrackFeature();
   const [submittedEmail, setSubmittedEmail] = useState("");
 
   useEffect(() => {
@@ -41,6 +42,7 @@ export function ForgotPassword() {
       email: values.email,
       redirectTo: buildAuthRedirectUrl(AppRoutes.UpdatePassword),
     });
+    track("auth.forgot_password");
     setSubmittedEmail(values.email);
     showSuccessNotification({
       message: t("_accessibility:messages.forgotPasswordEmailSent"),

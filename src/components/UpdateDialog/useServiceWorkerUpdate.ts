@@ -5,11 +5,15 @@ import { useRegisterSW } from "virtual:pwa-register/react";
 // @sito/dashboard-app
 import { useNotification } from "@sito/dashboard-app";
 
+// providers
+import { useTrackFeature } from "providers";
+
 import { isPageControlledBySW, scheduleUpdateChecks } from "./utils";
 
 export function useServiceWorkerUpdate() {
   const { t } = useTranslation();
   const { showSuccessNotification } = useNotification();
+  const track = useTrackFeature();
   const [updating, setUpdating] = useState(false);
 
   const {
@@ -42,10 +46,12 @@ export function useServiceWorkerUpdate() {
   }, [offlineReady, setOfflineReady, showSuccessNotification, t]);
 
   const dismissUpdate = () => {
+    track("pwa.update_dismiss");
     setNeedRefresh(false);
   };
 
   const applyUpdate = async () => {
+    track("pwa.update_apply");
     setUpdating(true);
     // Activates the waiting worker; the page reloads when it takes control
     await updateServiceWorker(true);

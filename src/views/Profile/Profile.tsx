@@ -15,6 +15,9 @@ import {
   useUpdateProfileSettings,
 } from "hooks";
 
+// providers
+import { useTrackFeature } from "providers";
+
 // components
 import { PageHeader } from "components";
 import { AppearanceSettings, PrivacySettings } from "./components";
@@ -55,6 +58,7 @@ export function Profile() {
 
   const profileQuery = useProfileSettings();
   const updateProfile = useUpdateProfileSettings();
+  const track = useTrackFeature();
 
   const { control, formState, handleSubmit, reset } = useForm<ProfileFormType>({
     defaultValues: {
@@ -135,6 +139,7 @@ export function Profile() {
       }
 
       reset({ ...payload, theme: values.theme });
+      track("profile.save");
       showSuccessNotification({
         message: t("_pages:profile.messages.updated"),
       });

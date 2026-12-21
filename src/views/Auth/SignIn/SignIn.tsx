@@ -14,7 +14,7 @@ import {
 import { AppRoutes } from "lib";
 
 // providers
-import { useManager } from "providers";
+import { useManager, useTrackFeature } from "providers";
 
 // utils
 import { mapSignInErrorKey } from "./utils";
@@ -29,6 +29,7 @@ export function SignIn() {
   const accountToken = auth?.account?.token;
   const { showErrorNotification } = useNotification();
   const manager = useManager();
+  const track = useTrackFeature();
 
   useEffect(() => {
     if (accountToken) {
@@ -55,6 +56,7 @@ export function SignIn() {
       recoveryTo={AppRoutes.ForgotPassword}
       onSubmit={async (values) => {
         const session = await manager.Auth.login(values);
+        track("auth.sign_in");
 
         if (!auth) {
           navigate(AppRoutes.Home, { replace: true });

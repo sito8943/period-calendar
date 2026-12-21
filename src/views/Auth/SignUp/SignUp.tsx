@@ -15,7 +15,7 @@ import {
 import { AppRoutes, getSignUpConfirmationRoute } from "lib";
 
 // providers
-import { useManager } from "providers";
+import { useManager, useTrackFeature } from "providers";
 
 // utils
 import { mapSignUpErrorKey } from "./utils";
@@ -30,6 +30,7 @@ export function SignUp() {
   const accountToken = auth?.account?.token;
   const { showErrorNotification } = useNotification();
   const manager = useManager();
+  const track = useTrackFeature();
 
   useEffect(() => {
     if (accountToken) {
@@ -73,6 +74,8 @@ export function SignUp() {
           rPassword: values.confirmPassword,
           redirectTo: confirmEmailRedirectTo,
         });
+
+        track("auth.sign_up");
 
         if (result.status === "confirmation_required") {
           navigate(getSignUpConfirmationRoute(result.email), { replace: true });
