@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter, Outlet } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -46,11 +47,14 @@ vi.mock("../views/routes", () => {
     "PrivacyPolicy",
     "NotFound",
   ];
-  const routeComponents: Record<string, () => JSX.Element> = {};
+  const routeComponents: Record<
+    string,
+    (props: { module?: string }) => ReactElement
+  > = {};
   names.forEach((name) => {
     routeComponents[name] = () => <span data-page={name} />;
   });
-  routeComponents.FeatureUnavailable = ({ module }: { module: string }) => (
+  routeComponents.FeatureUnavailable = ({ module }: { module?: string }) => (
     <span data-unavailable={module} />
   );
   return { routeComponents };
