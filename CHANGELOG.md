@@ -6,6 +6,21 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-21
+
+### Added
+
+- CI de GitHub Actions (format, lint, test, build), script `format:check`, `.nvmrc` y `engines` de Node (c812b1d).
+- Regla ESLint contra `TODO`/`FIXME` y `--max-warnings 0` en lint (c812b1d).
+- Tests de `storage`, `dates`, `cycle`, utilidades de `PredictionCard` y de la lista de rutas (87ed2b0, 137edf2).
+
+### Changed
+
+- README actualizado a pnpm y Vite 8; regla de buscar helpers existentes en `CLAUDE.md` (732b2f9).
+- Las tres paginas legales usan un componente `InfoPage` comun, sin cambios visibles (d5f852b).
+- Las rutas con feature flag de `Routes.tsx` salen de una definicion compartida, sin cambios de rutas (d586330).
+- Repo formateado con Prettier (6229d06); plan `code-health` movido a `plans/done` (62d5206).
+
 ## [0.1.0] - 2026-12-21
 
 ### Changed
