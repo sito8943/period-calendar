@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 
 export type InfoPageNamespace =
-  | "privacyPolicy"
-  | "termsAndConditions"
-  | "cookiesPolicy";
+  "privacyPolicy" | "termsAndConditions" | "cookiesPolicy";
 
 export interface InfoPageProps {
   /** Key under `_pages` holding `title`, `body` and `sections`. */
