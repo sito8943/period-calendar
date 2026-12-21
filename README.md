@@ -17,7 +17,7 @@ Aplicacion web para registrar periodos, llevar un diario diario y visualizar pre
 ## Stack Tecnico
 
 - React 19 + TypeScript
-- Vite 7
+- Vite 8
 - Tailwind CSS v4
 - React Router 7
 - TanStack Query 5
@@ -27,24 +27,27 @@ Aplicacion web para registrar periodos, llevar un diario diario y visualizar pre
 
 ## Requisitos
 
-- Node.js 18 o superior (recomendado 20+)
-- npm 9 o superior
+- Node.js 22.13 o superior (`.nvmrc`: 22.18.0)
+- pnpm 10 (`packageManager`: pnpm@10.33.1)
 
 ## Inicio Rapido
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Servidor local por defecto: `http://localhost:5173`.
 
 ## Scripts
 
-- `npm run dev`: inicia el servidor de desarrollo.
-- `npm run build`: compila TypeScript y genera build de produccion.
-- `npm run preview`: sirve localmente la build de produccion.
-- `npm run lint`: ejecuta ESLint.
+- `pnpm dev`: inicia el servidor de desarrollo.
+- `pnpm build`: compila TypeScript y genera build de produccion.
+- `pnpm preview`: sirve localmente la build de produccion.
+- `pnpm lint`: ejecuta ESLint (`--max-warnings 0`); `pnpm lint:fix` aplica arreglos.
+- `pnpm format`: formatea con Prettier; `pnpm format:check` solo comprueba.
+- `pnpm test`: ejecuta Vitest.
+- `pnpm deploy`: publica en Firebase Hosting (`hosting:sito-period`).
 
 ## Rutas Principales
 

@@ -21,6 +21,7 @@ App web (es/en) para registrar periodos, diario y predicciones de ciclo. Datos e
 
 ## Hard rules
 
+- Search existing components/hooks/utils and @sito/* libs before writing a new helper.
 - Local `AGENTS.md` and `../ARCHITECTURE_RULES.md` are mandatory architecture references (Context+Provider, one component/hook per file, central routes, i18n).
 - Dashboard-app stack rules: see skill reference and `../shared-docs/SUMMARY.md`.
 
