@@ -2,7 +2,7 @@
 
 Date: 2026-12-21
 
-Status: **planned**
+Status: **done** (0.1.1)
 
 Summary: The app has no CI, only 2 test files for 225 source files, a README that says `npm` (the repo is pnpm) and Vite 7 (it is Vite 8). The code has no TODOs and few silent catches; duplication is mostly three legal pages and repeated form blocks (jscpd: 13 clones, 2.56%). One file has uncommitted foreign changes: not touched. Related plan: `plans/PLAN-tailwind-conventions.md`.
 
@@ -36,3 +36,12 @@ Summary: The app has no CI, only 2 test files for 225 source files, a README tha
 4. **S** — Replace `src/lib/classNames.ts` with `@sito/ui` `classNames` (check the pinned 0.11.0 exports it; else bump `@sito/ui`).
 5. **M** — Extract shared auth form block (`SignIn`/`SignUp`) only if a third use appears; otherwise leave. Split `Routes.tsx` route lists.
 6. **M** — Tests for `storage.ts`, `dates.ts` and prediction utils (the data layer has none listed in the 2 test files; not verified which files they cover).
+
+## Outcome (0.1.1)
+
+1. Done: `ci.yml`, `format:check`, `--max-warnings 0`, `no-warning-comments` rule, `.nvmrc` (22.18.0), `engines`.
+2. Done: README (pnpm, Vite 8, scripts) and CLAUDE.md line.
+3. Done: `InfoPage` (`src/views/Info/InfoPage`) used by the three legal pages.
+4. Not done: `@sito/ui` 0.11.0 does not export `classNames` (only an internal util), so `src/lib/classNames.ts` stays (3 importers, not 1). Revisit when `@sito/ui` exports it.
+5. Auth form block left (only two uses). `Routes.tsx` had one route list, not two; the repeated feature-gated routes now come from `src/views/routes/gatedRoutes.ts`; `src/__tests__/Routes.test.tsx` lists every path.
+6. Done: tests for `storage.ts`, `dates.ts`, `cycle.ts` and `PredictionCard/utils.ts`.
