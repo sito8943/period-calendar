@@ -12,6 +12,7 @@ import type { ActionPropsType } from "@sito/dashboard-app";
 import type { BaseDto } from "@sito/dashboard";
 import { Actions } from "@sito/dashboard-app";
 
+import { useTrackFeature } from "providers";
 import { classNames } from "lib";
 import type { CalendarDayData } from "components";
 import { AnimatedDropdown } from "components";
@@ -36,6 +37,7 @@ export function CalendarDayActionsDropdown({
 }: CalendarDayActionsDropdownProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const track = useTrackFeature();
   const [persistedSelection, setPersistedSelection] = useState<{
     selectedDate: string | null;
     dayData: CalendarDayData | null;
@@ -58,17 +60,25 @@ export function CalendarDayActionsDropdown({
 
   const handleLogPeriod = useCallback(() => {
     if (!resolvedSelectedDate) return;
+    track("calendar.day_log_period");
     if (resolvedDayData?.periodId)
       navigate(getPeriodLogDetailRoute(resolvedDayData.periodId));
     else navigate(getPeriodLogRouteWithStartDate(resolvedSelectedDate));
     onClose();
-  }, [navigate, onClose, resolvedDayData?.periodId, resolvedSelectedDate]);
+  }, [
+    navigate,
+    onClose,
+    resolvedDayData?.periodId,
+    resolvedSelectedDate,
+    track,
+  ]);
 
   const handleLogDailyLog = useCallback(() => {
     if (!resolvedSelectedDate) return;
+    track("calendar.day_log_daily");
     navigate(getDailyLogRoute(resolvedSelectedDate));
     onClose();
-  }, [navigate, onClose, resolvedSelectedDate]);
+  }, [navigate, onClose, resolvedSelectedDate, track]);
 
   const dayInfoItems = useMemo<DayInfoItem[]>(() => {
     if (!resolvedDayData) return [];

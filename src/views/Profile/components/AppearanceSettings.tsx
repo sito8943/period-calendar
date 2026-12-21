@@ -7,13 +7,14 @@ import { THEME_MODES, isThemeMode } from "@sito/dashboard-app";
 import { SelectInput } from "@sito/dashboard";
 
 // providers
-import { useTheme } from "providers";
+import { useTheme, useTrackFeature } from "providers";
 
 // Device-local preference (localStorage), applied instantly: no save button.
 // Independent from the girl/boy palette, which is part of the profile form.
 export function AppearanceSettings() {
   const { t } = useTranslation();
   const { mode, setMode } = useTheme();
+  const track = useTrackFeature();
 
   const themeOptions = useMemo(
     () =>
@@ -39,7 +40,9 @@ export function AppearanceSettings() {
           value={mode}
           onChange={(event) => {
             const next = (event.target as HTMLSelectElement).value;
-            if (isThemeMode(next)) setMode(next);
+            if (!isThemeMode(next)) return;
+            setMode(next);
+            track("settings.theme_change");
           }}
         />
         <p className="helper-text">{t("_pages:profile.helper.colorTheme")}</p>

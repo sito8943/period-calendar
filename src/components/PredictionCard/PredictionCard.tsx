@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { IconButton } from "@sito/dashboard-app";
 import { useSwipeDismiss } from "hooks";
+import { useTrackFeature } from "providers";
 import {
   PREDICTION_CARD_CLASSNAMES,
   PREDICTION_CARD_CLOSE_BUTTON_VARIANT_CLASSNAMES,
@@ -30,6 +31,7 @@ export function PredictionCard({
     isPredictionCardDismissed(dismissStorageKey),
   );
   const [isClosing, setIsClosing] = useState(false);
+  const track = useTrackFeature();
 
   useEffect(() => {
     if (!isClosing) return;
@@ -46,8 +48,9 @@ export function PredictionCard({
 
     setIsClosing(true);
     persistPredictionCardDismissed(dismissStorageKey);
+    track("prediction_card.dismiss");
     onClose?.();
-  }, [dismissStorageKey, isClosing, onClose]);
+  }, [dismissStorageKey, isClosing, onClose, track]);
   const { bind, dragStyle } = useSwipeDismiss({
     disabled: isClosing,
     dismissThreshold: PREDICTION_CARD_SWIPE_DISMISS_THRESHOLD,

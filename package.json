@@ -1,7 +1,7 @@
 {
   "name": "period-calendar",
   "private": false,
-  "version": "0.0.5",
+  "version": "0.1.0",
   "type": "module",
   "packageManager": "pnpm@10.33.1",
   "scripts": {
@@ -26,7 +26,7 @@
     "@sito/app-core": "0.1.0-alpha.3",
     "@sito/dashboard": "0.4.7",
     "@sito/dashboard-app": "1.1.0",
-    "@sito/feature-usage": "github:sito8943/sito-feature-usage-js#v0.1.0-alpha.2",
+    "@sito/feature-usage": "0.1.0-alpha.4",
     "@sito/ui": "0.11.0",
     "@supabase/supabase-js": "^2.100.0",
     "@tailwindcss/vite": "4.2.2",

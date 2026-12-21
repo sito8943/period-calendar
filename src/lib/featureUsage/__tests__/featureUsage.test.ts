@@ -1,13 +1,33 @@
 import { describe, expect, it } from "vitest";
 import { isValidFeature } from "@sito/feature-usage";
 
-import { AppRoutes } from "../../routes";
-import {
-  NON_FEATURE_ROUTE_KEYS,
-  PERIOD_CALENDAR_FEATURES,
-  pageFeatureOf,
-  toPageFeature,
-} from "..";
+import { PERIOD_CALENDAR_FEATURES, isPeriodCalendarFeature } from "..";
+
+/** App source as text (tests, typings and the catalogue itself left out). */
+const sources = Object.values(
+  import.meta.glob<string>(
+    [
+      "/src/**/*.{ts,tsx}",
+      "!/src/**/__tests__/**",
+      "!/src/**/*.test.{ts,tsx}",
+      "!/src/**/*.d.ts",
+      "!/src/lib/featureUsage/**",
+      "!/src/providers/FeatureUsage/**",
+    ],
+    { query: "?raw", import: "default", eager: true },
+  ),
+);
+
+/** Slugs of every `track("...")` call in the app source. */
+const trackedSlugs = (): Set<string> => {
+  const slugs = new Set<string>();
+  for (const text of sources) {
+    for (const match of text.matchAll(/track\(\s*"([^"]+)"\s*\)/g)) {
+      slugs.add(match[1]);
+    }
+  }
+  return slugs;
+};
 
 describe("period calendar feature usage catalogue", () => {
   it("lists only valid, unique names the service accepts", () => {
@@ -17,33 +37,22 @@ describe("period calendar feature usage catalogue", () => {
     );
   });
 
-  it("has a page feature for every screen route", () => {
-    const pages = Object.keys(AppRoutes)
-      .filter((key) => !NON_FEATURE_ROUTE_KEYS.includes(key))
-      .map(toPageFeature);
-    expect([...pages].sort()).toEqual(
-      PERIOD_CALENDAR_FEATURES.filter((f) => f.startsWith("page.")).sort(),
+  it("counts actions, never page views", () => {
+    expect(PERIOD_CALENDAR_FEATURES.some((f) => f.startsWith("page."))).toBe(
+      false,
     );
   });
-});
 
-describe("pageFeatureOf", () => {
-  it.each([
-    ["/", "page.home"],
-    ["/log", "page.period_log"],
-    ["/log/42", "page.period_log_by_id"],
-    ["/daily-log/2026-11-05", "page.daily_log_by_date"],
-    ["/history", "page.history"],
-    ["/auth/sign-in", "page.sign_in"],
-    ["/auth/forgot-password", "page.forgot_password"],
-    ["/about-us", "page.about"],
-  ])("%s → %s", (pathname, feature) => {
-    expect(pageFeatureOf(pathname)).toBe(feature);
+  it("only tracks names of the catalogue", () => {
+    const unknown = [...trackedSlugs()].filter(
+      (s) => !isPeriodCalendarFeature(s),
+    );
+    expect(unknown).toEqual([]);
   });
 
-  it("ignores unknown paths and catch-alls", () => {
-    expect(pageFeatureOf("/nope")).toBeNull();
-    expect(pageFeatureOf("/auth")).toBeNull();
-    expect(pageFeatureOf("/auth/whatever")).toBeNull();
+  it("tracks every name of the catalogue in the source", () => {
+    const used = trackedSlugs();
+    const unused = PERIOD_CALENDAR_FEATURES.filter((f) => !used.has(f));
+    expect(unused).toEqual([]);
   });
 });

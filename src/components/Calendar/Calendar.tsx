@@ -20,6 +20,7 @@ import {
 
 // hooks
 import { useSwipe } from "hooks";
+import { useTrackFeature } from "providers";
 
 // components
 import { CalendarDay } from "./CalendarDay";
@@ -46,6 +47,7 @@ export function Calendar({
   onDayClick,
 }: CalendarProps) {
   const { i18n, t } = useTranslation();
+  const track = useTrackFeature();
   const today = useMemo(() => new Date(), []);
   const dailyLogDateSet = useMemo(
     () => new Set(dailyLogs.map((item) => item.date)),
@@ -107,6 +109,7 @@ export function Calendar({
   const monthTransitionKey = `${currentYear}-${currentMonth}`;
 
   const goToPreviousMonth = () => {
+    track("calendar.change_month");
     setMonthTransitionDirection("prev");
     if (currentMonth === 0) {
       setCurrentMonth(11);
@@ -117,6 +120,7 @@ export function Calendar({
   };
 
   const goToNextMonth = () => {
+    track("calendar.change_month");
     setMonthTransitionDirection("next");
     if (currentMonth === 11) {
       setCurrentMonth(0);

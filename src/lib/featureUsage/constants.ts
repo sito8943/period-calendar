@@ -1,33 +1,36 @@
 /**
- * Catalogue sent to sito-feature-usage: every screen of Period Calendar, so
- * the ones nobody uses show up. Dotted slugs; only these names are ever sent,
- * never dates, ids or anything the user logs.
- * Pages are `page.<AppRoutes key in snake_case>` (see `toPageFeature`).
+ * Catalogue sent to sito-feature-usage: every user action of Period Calendar,
+ * so the ones nobody uses show up. Dotted slugs. Actions only: there are no
+ * page views. Only these names are ever sent, never dates, ids or anything
+ * the user logs. Each slug is tracked with `track("...")` where the action
+ * succeeds (a test checks the catalogue against those calls).
  */
 export const PERIOD_CALENDAR_FEATURES = [
-  "page.sign_in",
-  "page.sign_up",
-  "page.sign_up_confirmation",
-  "page.forgot_password",
-  "page.update_password",
-  "page.confirm_email_success",
-  "page.confirm_email_error",
-  "page.sign_out",
-  "page.home",
-  "page.period_log",
-  "page.period_log_by_id",
-  "page.daily_log_by_date",
-  "page.history",
-  "page.profile",
-  "page.about",
-  "page.cookies_policy",
-  "page.terms_and_conditions",
-  "page.privacy_policy",
+  "period.create",
+  "period.update",
+  "period.delete",
+  "daily_log.create",
+  "daily_log.update",
+  "daily_log.delete",
+  "calendar.change_month",
+  "calendar.select_day",
+  "calendar.day_log_period",
+  "calendar.day_log_daily",
+  "home.log_period",
+  "home.log_today",
+  "prediction_card.dismiss",
+  "history.open_period",
+  "profile.save",
+  "settings.theme_change",
+  "onboarding.select_theme",
+  "onboarding.skip",
+  "onboarding.sign_in",
+  "onboarding.start_as_guest",
+  "auth.sign_in",
+  "auth.sign_up",
+  "auth.forgot_password",
+  "auth.update_password",
+  "auth.sign_out",
+  "pwa.update_apply",
+  "pwa.update_dismiss",
 ] as const;
-
-/** `AppRoutes` keys that are not screens: layout roots and catch-alls. */
-export const NON_FEATURE_ROUTE_KEYS: readonly string[] = [
-  "AuthRoot",
-  "AuthNotFound",
-  "NotFound",
-];

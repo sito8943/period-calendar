@@ -7,7 +7,7 @@ import {
 } from "@sito/dashboard-app";
 
 import { AppRoutes } from "lib";
-import { useManager } from "providers";
+import { useManager, useTrackFeature } from "providers";
 
 import { mapUpdatePasswordErrorKey } from "./utils";
 
@@ -16,6 +16,7 @@ import "../styles.css";
 export function UpdatePassword() {
   const { t } = useTranslation();
   const manager = useManager();
+  const track = useTrackFeature();
   const { showErrorNotification, showSuccessNotification } = useNotification();
 
   return (
@@ -37,11 +38,12 @@ export function UpdatePassword() {
       signInQuestion={t("_pages:auth.updatePassword.toLogin.question")}
       signInLabel={t("_pages:auth.updatePassword.toLogin.link")}
       signInTo={AppRoutes.SignIn}
-      onSuccess={() =>
+      onSuccess={() => {
+        track("auth.update_password");
         showSuccessNotification({
           message: t("_pages:auth.updatePassword.sent"),
-        })
-      }
+        });
+      }}
       onInvalidToken={() =>
         showErrorNotification({
           message: t("_pages:auth.updatePassword.invalidToken"),

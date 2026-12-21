@@ -7,7 +7,7 @@ App web (es/en) para registrar periodos, diario y predicciones de ciclo. Datos e
 ## Stack
 
 - React 19, TypeScript ~5.9, Vite 8, Tailwind 4, React Router 7, TanStack Query 5, i18next, react-hook-form.
-- `@sito/ui` 0.11, `@sito/dashboard` 0.4, `@sito/dashboard-app` 0.4, `@sito/feature-usage` (github alpha).
+- `@sito/ui` 0.11, `@sito/dashboard` 0.4, `@sito/dashboard-app` 0.4, `@sito/feature-usage` 0.1.0-alpha.4 (npm).
 - ESLint 9 + Prettier, Vitest 4, husky, pnpm 10 (lint is eslint, not oxlint).
 
 ## Commands
@@ -34,3 +34,7 @@ App web (es/en) para registrar periodos, diario y predicciones de ciclo. Datos e
 ## Don't read
 
 - `node_modules`, `dist`, `.firebase`, `.gstack`, `pnpm-lock.yaml`, `.env*`, `public/` assets.
+
+## Feature usage
+
+- Count actions, never page views. Every new user-facing action gets a slug in `src/lib/featureUsage/constants.ts` and a one-line `track("...")` (`useTrackFeature`) where it succeeds; a test checks catalogue vs calls. Nothing is sent before the user accepts (consent).

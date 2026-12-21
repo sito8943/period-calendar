@@ -6,6 +6,9 @@ import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 // lib
 import { getPeriodDurationDays, getPeriodLogDetailRoute } from "lib";
 
+// providers
+import { useTrackFeature } from "providers";
+
 // constants
 import { PERIOD_CARD_CLASSNAMES } from "./constants";
 
@@ -17,12 +20,14 @@ import { getEndedPeriodSubtitle, getPeriodStartLabel } from "./utils";
 
 export function PeriodCard({ period }: PeriodCardProps) {
   const { t, i18n } = useTranslation();
+  const track = useTrackFeature();
   const duration = getPeriodDurationDays(period);
 
   return (
     <Link
       to={getPeriodLogDetailRoute(period.id)}
       className={PERIOD_CARD_CLASSNAMES.root}
+      onClick={() => track("history.open_period")}
     >
       <div className={PERIOD_CARD_CLASSNAMES.content}>
         <div className={PERIOD_CARD_CLASSNAMES.dateRow}>

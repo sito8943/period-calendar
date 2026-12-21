@@ -15,15 +15,12 @@ import { useConsent } from "../Consent";
 // types
 import type { BasicProviderPropTypes } from "../types";
 
-// components
-import { PageUsageTracker } from "./PageUsageTracker";
-
 // config
 import { config } from "../../config";
 
 /**
- * Anonymous feature usage (sito-feature-usage): counts which screens and
- * features are used, never who uses them. Off without VITE_USAGE_URL, and
+ * Anonymous feature usage (sito-feature-usage): counts which actions are
+ * used, never who uses them. Off without VITE_USAGE_URL, and
  * until the user accepts it in the privacy notice.
  */
 export const FeatureUsageProvider = ({ children }: BasicProviderPropTypes) => {
@@ -57,7 +54,6 @@ export const FeatureUsageProvider = ({ children }: BasicProviderPropTypes) => {
 
   return (
     <BaseFeatureUsageProvider tracker={tracker}>
-      <PageUsageTracker />
       {children}
     </BaseFeatureUsageProvider>
   );

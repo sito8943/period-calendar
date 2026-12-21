@@ -23,12 +23,16 @@ import {
 // hooks
 import { useProfileSettings, useUpdateProfileSettings } from "hooks";
 
+// providers
+import { useTrackFeature } from "providers";
+
 export const PeriodOnboarding = (props: PeriodOnboardingProps) => {
   const { t, i18n } = useTranslation();
 
   const [selectedTheme, setSelectedTheme] = useState(getStoredPeriodTheme);
   const { data: profileSettings } = useProfileSettings();
   const updateProfileSettings = useUpdateProfileSettings();
+  const track = useTrackFeature();
 
   useEffect(() => {
     const profileTheme = profileSettings?.updatedAt
@@ -47,6 +51,7 @@ export const PeriodOnboarding = (props: PeriodOnboardingProps) => {
     (theme: "girl" | "boy") => {
       setPeriodTheme(theme);
       setSelectedTheme(theme);
+      track("onboarding.select_theme");
 
       const baseLanguage = toBaseAppLanguage(
         i18n.resolvedLanguage ?? i18n.language,
@@ -65,7 +70,7 @@ export const PeriodOnboarding = (props: PeriodOnboardingProps) => {
 
       void i18n.changeLanguage(getThemedLanguage(baseLanguage, theme));
     },
-    [i18n, profileSettings, updateProfileSettings],
+    [i18n, profileSettings, track, updateProfileSettings],
   );
 
   const onboardingSteps = useMemo<OnboardingStepType[]>(
@@ -133,5 +138,27 @@ export const PeriodOnboarding = (props: PeriodOnboardingProps) => {
     [handleThemeSelect, selectedTheme, t],
   );
 
-  return <Onboarding {...props} remountStepOnChange steps={onboardingSteps} />;
+  const { onSkip, onSignIn, onStartAsGuest } = props;
+
+  return (
+    <Onboarding
+      {...props}
+      onSkip={(...args: Parameters<NonNullable<typeof onSkip>>) => {
+        track("onboarding.skip");
+        onSkip?.(...args);
+      }}
+      onSignIn={(...args: Parameters<NonNullable<typeof onSignIn>>) => {
+        track("onboarding.sign_in");
+        onSignIn?.(...args);
+      }}
+      onStartAsGuest={(
+        ...args: Parameters<NonNullable<typeof onStartAsGuest>>
+      ) => {
+        track("onboarding.start_as_guest");
+        onStartAsGuest?.(...args);
+      }}
+      remountStepOnChange
+      steps={onboardingSteps}
+    />
+  );
 };

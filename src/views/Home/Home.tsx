@@ -25,6 +25,9 @@ import {
   toISODateString,
 } from "lib";
 
+// providers
+import { useTrackFeature } from "providers";
+
 // components
 import { Calendar, PredictionCard } from "components";
 import type { CalendarDayData } from "components";
@@ -36,6 +39,7 @@ import { HOME_PREDICTION_CARD_DISMISS_KEYS } from "./constants";
 export function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const track = useTrackFeature();
   const { data: periods = [] } = usePeriodsList();
   const { data: dailyLogs = [] } = useDailyLogsList();
   const { data: settings = DEFAULT_SETTINGS } = useSettings();
@@ -109,7 +113,10 @@ export function Home() {
     return t("_pages:home.variation.notEnoughData");
   }, [stats.latestCycleVariation, t]);
 
-  const goToLog = useCallback(() => navigate(AppRoutes.PeriodLog), [navigate]);
+  const goToLog = useCallback(() => {
+    track("home.log_period");
+    navigate(AppRoutes.PeriodLog);
+  }, [navigate, track]);
   const closeCalendarDayActions = useCallback(() => {
     setSelectedCalendarDate(null);
     setSelectedDayData(null);
@@ -120,17 +127,18 @@ export function Home() {
       setSelectedCalendarDate(date);
       setSelectedDayData(dayData);
       setCalendarActionAnchorEl(anchorEl);
+      track("calendar.select_day");
     },
-    [],
+    [track],
   );
   const goToDailyLog = useCallback(
     (date: string) => navigate(getDailyLogRoute(date)),
     [navigate],
   );
-  const goToTodayDailyLog = useCallback(
-    () => goToDailyLog(toISODateString(new Date())),
-    [goToDailyLog],
-  );
+  const goToTodayDailyLog = useCallback(() => {
+    track("home.log_today");
+    goToDailyLog(toISODateString(new Date()));
+  }, [goToDailyLog, track]);
   const showCalendarDayActions =
     selectedCalendarDate !== null && calendarActionAnchorEl !== null;
 
