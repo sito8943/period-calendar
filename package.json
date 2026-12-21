@@ -1,7 +1,7 @@
 {
   "name": "period-calendar",
   "private": false,
-  "version": "0.0.5",
+  "version": "0.1.0",
   "type": "module",
   "packageManager": "pnpm@10.33.1",
   "scripts": {

@@ -6,6 +6,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
+### Changed
+
+- Feature usage mide acciones del usuario en vez de paginas vistas: catalogo `period.*`, `daily_log.*`, `calendar.*`, `home.*`, `prediction_card.dismiss`, `history.open_period`, `profile.save`, `settings.theme_change`, `onboarding.*`, `auth.*` y `pwa.update_*`, con `track()` donde la accion se completa; se eliminan `page.*`, `PageUsageTracker` y `toPageFeature`; test que compara el catalogo con las llamadas a `track()` (c2caab1).
+- `@sito/feature-usage` pasa de la etiqueta de GitHub a la version de npm `0.1.0-alpha.4` (b3a2378).
+
 ### Added
 
 - Documentacion inicial de proyecto en `README.md`.
