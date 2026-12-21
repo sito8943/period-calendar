@@ -20,6 +20,10 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
+      "no-warning-comments": [
+        "error",
+        { terms: ["todo", "fixme"], location: "anywhere" },
+      ],
       "no-restricted-imports": [
         "error",
         {
