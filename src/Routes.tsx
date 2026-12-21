@@ -4,6 +4,7 @@ import { Navigate, Route, Routes as ReactRoutes } from "react-router-dom";
 import { AppRoutes } from "lib";
 import { useFeatureFlags } from "providers";
 import { routeComponents } from "./views/routes";
+import { gatedRoutes } from "./views/routes/gatedRoutes";
 
 export const Routes = () => {
   const { isFeatureEnabled } = useFeatureFlags();
@@ -17,14 +18,6 @@ export const Routes = () => {
     ForgotPassword,
     SignOut,
     Home,
-    PeriodLog,
-    DailyLog,
-    History,
-    Profile,
-    About,
-    CookiesPolicy,
-    TermsAndConditions,
-    PrivacyPolicy,
     FeatureUnavailable,
     NotFound,
   } = routeComponents;
@@ -54,96 +47,22 @@ export const Routes = () => {
       <Route path={AppRoutes.SignOut} element={<SignOut />} />
       <Route path={AppRoutes.Home} element={<View />}>
         <Route index element={<Home />} />
-        <Route
-          path={AppRoutes.PeriodLog}
-          element={
-            isFeatureEnabled("periodLogEnabled") ? (
-              <PeriodLog />
-            ) : (
-              <FeatureUnavailable module="periodLog" />
-            )
-          }
-        />
-        <Route
-          path={AppRoutes.PeriodLogById}
-          element={
-            isFeatureEnabled("periodLogEnabled") ? (
-              <PeriodLog />
-            ) : (
-              <FeatureUnavailable module="periodLog" />
-            )
-          }
-        />
-        <Route
-          path={AppRoutes.DailyLogByDate}
-          element={
-            isFeatureEnabled("dailyLogEnabled") ? (
-              <DailyLog />
-            ) : (
-              <FeatureUnavailable module="dailyLog" />
-            )
-          }
-        />
-        <Route
-          path={AppRoutes.History}
-          element={
-            isFeatureEnabled("historyEnabled") ? (
-              <History />
-            ) : (
-              <FeatureUnavailable module="history" />
-            )
-          }
-        />
-        <Route
-          path={AppRoutes.Profile}
-          element={
-            isFeatureEnabled("profileEnabled") ? (
-              <Profile />
-            ) : (
-              <FeatureUnavailable module="profile" />
-            )
-          }
-        />
-        <Route
-          path={AppRoutes.About}
-          element={
-            isFeatureEnabled("aboutEnabled") ? (
-              <About />
-            ) : (
-              <FeatureUnavailable module="about" />
-            )
-          }
-        />
-        <Route
-          path={AppRoutes.CookiesPolicy}
-          element={
-            isFeatureEnabled("cookiesPolicyEnabled") ? (
-              <CookiesPolicy />
-            ) : (
-              <FeatureUnavailable module="cookiesPolicy" />
-            )
-          }
-        />
-        <Route
-          path={AppRoutes.TermsAndConditions}
-          element={
-            isFeatureEnabled("termsAndConditionsEnabled") ? (
-              <TermsAndConditions />
-            ) : (
-              <FeatureUnavailable module="termsAndConditions" />
-            )
-          }
-        />
-        <Route
-          path={AppRoutes.PrivacyPolicy}
-          element={
-            isFeatureEnabled("privacyPolicyEnabled") ? (
-              <PrivacyPolicy />
-            ) : (
-              <FeatureUnavailable module="privacyPolicy" />
-            )
-          }
-        />
+        {gatedRoutes.map(({ path, page, flag, module }) => {
+          const Page = routeComponents[page];
+          return (
+            <Route
+              key={path}
+              path={path}
+              element={
+                isFeatureEnabled(flag) ? (
+                  <Page />
+                ) : (
+                  <FeatureUnavailable module={module} />
+                )
+              }
+            />
+          );
+        })}
         <Route path={AppRoutes.NotFound} element={<NotFound />} />
       </Route>
     </ReactRoutes>
