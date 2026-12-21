@@ -40,16 +40,16 @@ importers:
         version: 5.16.7(react@19.1.1)
       '@sito/app-core':
         specifier: 0.1.0-alpha.3
-        version: 0.1.0-alpha.3(@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1)
+        version: 0.1.0-alpha.3(@sito/feature-usage@0.1.0-alpha.4(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1)
       '@sito/dashboard':
         specifier: 0.4.7
         version: 0.4.7(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
       '@sito/dashboard-app':
         specifier: 1.1.0
-        version: 1.1.0(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.3.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.1.1))(@sito/app-core@0.1.0-alpha.3(@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1))(@sito/dashboard@0.4.7(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@supabase/supabase-js@2.112.3)(@tanstack/react-query@5.95.2(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react-hook-form@7.72.0(react@19.1.1))(react@19.1.1)
+        version: 1.1.0(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.3.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.1.1))(@sito/app-core@0.1.0-alpha.3(@sito/feature-usage@0.1.0-alpha.4(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1))(@sito/dashboard@0.4.7(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@supabase/supabase-js@2.112.3)(@tanstack/react-query@5.95.2(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react-hook-form@7.72.0(react@19.1.1))(react@19.1.1)
       '@sito/feature-usage':
-        specifier: github:sito8943/sito-feature-usage-js#v0.1.0-alpha.2
-        version: https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.1.1)
+        specifier: 0.1.0-alpha.4
+        version: 0.1.0-alpha.4(react@19.1.1)
       '@sito/ui':
         specifier: 0.11.0
         version: 0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
@@ -1110,7 +1110,6 @@ packages:
 
   '@sito/app-core@0.1.0-alpha.3':
     resolution: {integrity: sha512-ICNkgSW+2qh4sG+35gHHTPKeK+tXucJHT7f2aJTQlwcefYOLTw3TdnjUKd1NtYcWwaTX+OtjRlbFRM5ixGvwVw==}
-    version: 0.1.0-alpha.3
     peerDependencies:
       '@sito/feature-usage': ^0.1.0-alpha
       '@tanstack/react-query': '>=5.0.0 <6'
@@ -1125,7 +1124,6 @@ packages:
 
   '@sito/dashboard-app@1.1.0':
     resolution: {integrity: sha512-BKIuPl0wqx83cKhidsaBiEVkBQ17aeFFsvyAwlsOBNwuZiALjmlVL+pBpMVrJiq0JX/OyNer/eqBL0MDKD3Adg==}
-    version: 1.1.0
     engines: {node: ^22.13.0}
     peerDependencies:
       '@fortawesome/fontawesome-svg-core': '>=7.0.0 <8'
@@ -1152,9 +1150,8 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb':
-    resolution: {tarball: https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb}
-    version: 0.1.0-alpha.2
+  '@sito/feature-usage@0.1.0-alpha.4':
+    resolution: {integrity: sha512-i6rm9srBus725PVLIJHVh+g3x9xh4tVL6V9w9ScCuXHBdsoR6w2/5sqrKKlYHML84w545Q2Rw3QYaol3pQwVpQ==}
     peerDependencies:
       react: ^19.0.0
     peerDependenciesMeta:
@@ -4163,19 +4160,19 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.68.8':
     optional: true
 
-  '@sito/app-core@0.1.0-alpha.3(@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1)':
+  '@sito/app-core@0.1.0-alpha.3(@sito/feature-usage@0.1.0-alpha.4(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1)':
     optionalDependencies:
-      '@sito/feature-usage': https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.1.1)
+      '@sito/feature-usage': 0.1.0-alpha.4(react@19.1.1)
       '@tanstack/react-query': 5.95.2(react@19.1.1)
       react: 19.1.1
 
-  '@sito/dashboard-app@1.1.0(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.3.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.1.1))(@sito/app-core@0.1.0-alpha.3(@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1))(@sito/dashboard@0.4.7(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@supabase/supabase-js@2.112.3)(@tanstack/react-query@5.95.2(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react-hook-form@7.72.0(react@19.1.1))(react@19.1.1)':
+  '@sito/dashboard-app@1.1.0(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.3.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.1.1))(@sito/app-core@0.1.0-alpha.3(@sito/feature-usage@0.1.0-alpha.4(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1))(@sito/dashboard@0.4.7(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(@supabase/supabase-js@2.112.3)(@tanstack/react-query@5.95.2(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react-hook-form@7.72.0(react@19.1.1))(react@19.1.1)':
     dependencies:
       '@fortawesome/fontawesome-svg-core': 7.0.0
       '@fortawesome/free-regular-svg-icons': 7.0.0
       '@fortawesome/free-solid-svg-icons': 7.0.0
       '@fortawesome/react-fontawesome': 3.3.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.1.1)
-      '@sito/app-core': 0.1.0-alpha.3(@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1)
+      '@sito/app-core': 0.1.0-alpha.3(@sito/feature-usage@0.1.0-alpha.4(react@19.1.1))(@tanstack/react-query@5.95.2(react@19.1.1))(react@19.1.1)
       '@sito/dashboard': 0.4.7(@sito/ui@0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
       '@sito/ui': 0.11.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
       '@tanstack/react-query': 5.95.2(react@19.1.1)
@@ -4193,7 +4190,7 @@ snapshots:
       react: 19.1.1
       react-dom: 19.1.1(react@19.1.1)
 
-  '@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.1.1)':
+  '@sito/feature-usage@0.1.0-alpha.4(react@19.1.1)':
     optionalDependencies:
       react: 19.1.1
 
